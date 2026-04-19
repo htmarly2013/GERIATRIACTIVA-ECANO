@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GERIATRIACTIVA ECANO — Programa de Acompañamiento Gerontológico y Paliativo Familiar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #4a5e43;
+    --verde-claro: #6b7f62;
+    --verde-muy-claro: #d6ddd3;
+    --beige: #f5f0e8;
+    --beige-oscuro: #e8e0d0;
+    --blanco: #fdfaf5;
+    --gris: #5c5c5c;
+    --gris-claro: #9a9a9a;
+    --petroleo: #2e4a52;
+    --petroleo-claro: #3d6170;
+    --texto: #2a2a2a;
+    --borde: rgba(74,94,67,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(253,250,245,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borde);
+    padding: 0 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--verde);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--petroleo); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gris);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--verde); }
+  .nav-cta {
+    background: var(--verde);
+    color: white !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--petroleo) !important; color: white !important; }
+  .nav-hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .nav-hamburger span { width: 24px; height: 2px; background: var(--verde); display: block; transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 68px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--beige) 0%, var(--blanco) 100%);
+    z-index: 0;
+  }
+  .hero-left {
+    position: relative;
+    z-index: 1;
+    padding: 8vw 5vw 8vw 8vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--verde);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--verde);
+    flex-shrink: 0;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--texto);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--petroleo);
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--gris);
+    max-width: 440px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--verde);
+    color: white;
+    padding: 0.95rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--petroleo); transform: translateY(-1px); }
+  .btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--verde);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+    padding-bottom: 2px;
+  }
+  .btn-secondary:hover { border-color: var(--verde); }
+  .hero-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 5vw 4rem 2vw;
+  }
+  .hero-card {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 2.5rem;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(74,94,67,0.08);
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--verde), var(--petroleo));
+    border-radius: 4px 4px 0 0;
+  }
+  .hero-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--verde);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--borde);
+  }
+  .hero-card-item:last-child { border-bottom: none; }
+  .hero-card-icon {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--verde);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+  .hero-card-text { font-size: 0.84rem; color: var(--gris); line-height: 1.6; }
+  .hero-stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--borde);
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--petroleo);
+    line-height: 1;
+    display: block;
+  }
+  .hero-stat-l { font-size: 0.72rem; color: var(--gris-claro); letter-spacing: 0.05em; margin-top: 3px; }
+
+  /* ── SECTIONS GENERALES ── */
+  section { padding: 6rem 8vw; }
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--verde);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--verde);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--texto);
+    max-width: 600px;
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--petroleo); }
+  .section-sub {
+    font-size: 0.95rem;
+    color: var(--gris);
+    max-width: 560px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+
+  /* ── PROBLEMA ── */
+  .problema { background: var(--petroleo); }
+  .problema .section-eyebrow { color: rgba(255,255,255,0.5); }
+  .problema .section-eyebrow::before { background: rgba(255,255,255,0.3); }
+  .problema .section-title { color: white; max-width: 700px; }
+  .problema .section-sub { color: rgba(255,255,255,0.6); }
+  .problema-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .problema-item {
+    background: rgba(255,255,255,0.04);
+    padding: 1.8rem;
+    transition: background 0.2s;
+  }
+  .problema-item:hover { background: rgba(255,255,255,0.08); }
+  .problema-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    color: rgba(255,255,255,0.15);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+  .problema-item p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── SERVICIOS ── */
+  .servicios { background: var(--beige); }
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .servicio-card {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: box-shadow 0.25s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .servicio-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--verde), var(--petroleo));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .servicio-card:hover { box-shadow: 0 8px 32px rgba(74,94,67,0.1); transform: translateY(-2px); }
+  .servicio-card:hover::after { transform: scaleX(1); }
+  .servicio-letra {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--verde-muy-claro);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .servicio-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--petroleo);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+  .servicio-desc {
+    font-size: 0.85rem;
+    color: var(--gris);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .servicio-items {
+    margin-top: 1rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .servicio-items li {
+    font-size: 0.82rem;
+    color: var(--gris);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1.6;
+  }
+  .servicio-items li::before {
+    content: '—';
+    color: var(--verde-claro);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── COMO FUNCIONA ── */
+  .como-funciona { background: var(--blanco); }
+  .pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 700px;
+    position: relative;
+  }
+  .pasos::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 32px;
+    bottom: 32px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--verde), transparent);
+  }
+  .paso {
+    display: flex;
+    gap: 2rem;
+    padding: 1.5rem 0;
+  }
+  .paso-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--verde);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--verde);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .paso-content { padding-top: 6px; }
+  .paso-titulo { font-size: 0.95rem; font-weight: 500; color: var(--texto); margin-bottom: 0.3rem; }
+  .paso-desc { font-size: 0.84rem; color: var(--gris); font-weight: 300; line-height: 1.7; }
+
+  /* ── CUANDO CONSULTAR ── */
+  .cuando { background: var(--beige); }
+  .cuando-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .cuando-item {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    transition: box-shadow 0.2s;
+  }
+  .cuando-item:hover { box-shadow: 0 4px 16px rgba(74,94,67,0.08); }
+  .cuando-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--verde);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .cuando-item p { font-size: 0.85rem; color: var(--gris); line-height: 1.65; font-weight: 300; }
+
+  /* ── DIFERENCIALES ── */
+  .diferenciales { background: var(--blanco); }
+  .dif-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .dif-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .dif-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--borde);
+  }
+  .dif-item:last-child { border-bottom: none; }
+  .dif-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--verde-muy-claro);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dif-icon svg { width: 16px; height: 16px; stroke: var(--verde); fill: none; stroke-width: 1.5; }
+  .dif-text strong { font-size: 0.88rem; font-weight: 500; color: var(--texto); display: block; margin-bottom: 0.2rem; }
+  .dif-text span { font-size: 0.82rem; color: var(--gris); font-weight: 300; line-height: 1.65; }
+  .dif-quote {
+    background: var(--petroleo);
+    color: white;
+    border-radius: 4px;
+    padding: 3rem;
+    position: sticky;
+    top: 100px;
+  }
+  .dif-quote blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: white;
+    margin-bottom: 1.5rem;
+  }
+  .dif-quote cite { font-size: 0.78rem; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; font-style: normal; }
+
+  /* ── SOBRE ECANO ── */
+  .sobre { background: var(--beige); }
+  .sobre-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .sobre-texto p {
+    font-size: 0.95rem;
+    color: var(--gris);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+  .sobre-valores { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+  .sobre-valor {
+    background: var(--beige-oscuro);
+    border-left: 2px solid var(--verde);
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: var(--gris);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .sobre-sidebar { padding-top: 1rem; }
+  .sobre-badge {
+    background: var(--verde);
+    color: white;
+    border-radius: 4px;
+    padding: 2rem;
+    margin-bottom: 1rem;
+  }
+  .sobre-badge p { font-size: 0.83rem; line-height: 1.7; font-weight: 300; opacity: 0.85; }
+  .sobre-badge strong { font-size: 1rem; font-weight: 500; display: block; margin-bottom: 0.5rem; }
+
+  /* ── FAQ ── */
+  .faq { background: var(--blanco); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; }
+  .faq-item {
+    border-bottom: 1px solid var(--borde);
+    padding: 1.5rem 0;
+  }
+  .faq-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--petroleo);
+    margin-bottom: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .faq-q::after {
+    content: '+';
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--verde);
+    flex-shrink: 0;
+    transition: transform 0.25s;
+  }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 0.85rem;
+    color: var(--gris);
+    line-height: 1.8;
+    font-weight: 300;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.25s;
+  }
+  .faq-item.open .faq-a { max-height: 300px; }
+
+  /* ── BENEFICIOS ── */
+  .beneficios { background: var(--petroleo); }
+  .beneficios .section-eyebrow { color: rgba(255,255,255,0.4); }
+  .beneficios .section-eyebrow::before { background: rgba(255,255,255,0.3); }
+  .beneficios .section-title { color: white; }
+  .ben-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .ben-item {
+    padding: 2rem 1.5rem;
+    background: rgba(255,255,255,0.03);
+    transition: background 0.2s;
+  }
+  .ben-item:hover { background: rgba(255,255,255,0.07); }
+  .ben-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .ben-item h4 { font-size: 0.9rem; font-weight: 500; color: white; margin-bottom: 0.5rem; line-height: 1.4; }
+  .ben-item p { font-size: 0.8rem; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.7; }
+
+  /* ── CTA CENTRAL ── */
+  .cta-section {
+    background: var(--beige);
+    text-align: center;
+    padding: 6rem 8vw;
+  }
+  .cta-section .section-eyebrow { justify-content: center; }
+  .cta-section .section-eyebrow::before { display: none; }
+  .cta-section .section-title { max-width: 100%; text-align: center; margin: 0 auto 1rem; }
+  .cta-section .section-sub { text-align: center; margin: 0 auto 2.5rem; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--verde);
+    border: 1px solid var(--verde);
+    padding: 0.9rem 1.8rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--verde); color: white; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1c2e32;
+    color: rgba(255,255,255,0.6);
+    padding: 4rem 8vw 2rem;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 2rem;
+  }
+  .footer-brand p {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    margin-top: 0.8rem;
+    max-width: 300px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.04em;
+  }
+  .footer-logo span { font-style: italic; color: rgba(255,255,255,0.5); }
+  .footer-col h5 {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: white; }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-aviso {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.6;
+    max-width: 600px;
+    font-weight: 300;
+  }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+  .social-links { display: flex; gap: 0.8rem; margin-top: 1rem; }
+  .social-link {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+  }
+  .social-link:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.05); }
+  .social-link svg { width: 14px; height: 14px; stroke: rgba(255,255,255,0.5); fill: none; stroke-width: 1.5; }
+
+  /* ── FLOATING WA ── */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 200;
+    background: #25d366;
+    border-radius: 50%;
+    width: 56px; height: 56px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+  .wa-tooltip {
+    position: absolute;
+    right: 68px;
+    background: rgba(0,0,0,0.75);
+    color: white;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    padding: 0.4rem 0.8rem;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .wa-float:hover .wa-tooltip { opacity: 1; }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 68px; }
+    .hero-left { padding: 4rem 6vw 2rem; }
+    .hero-right { padding: 0 6vw 4rem; }
+    .hero-card { max-width: 100%; }
+    .problema-grid { grid-template-columns: 1fr 1fr; }
+    .servicios-grid { grid-template-columns: 1fr; }
+    .cuando-grid { grid-template-columns: 1fr 1fr; }
+    .dif-split { grid-template-columns: 1fr; gap: 2rem; }
+    .dif-quote { position: static; }
+    .sobre-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .ben-grid { grid-template-columns: 1fr 1fr; }
+    .faq-grid { grid-template-columns: 1fr; gap: 0; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    section { padding: 4rem 6vw; }
+  }
+  @media (max-width: 600px) {
+    .problema-grid { grid-template-columns: 1fr; }
+    .cuando-grid { grid-template-columns: 1fr; }
+    .ben-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; }
+    .cta-btns { flex-direction: column; align-items: center; }
+    .hero h1 { font-size: 2rem; }
+    .hero-stat-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── MOBILE MENU ── */
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: white;
+    border-bottom: 1px solid var(--borde);
+    z-index: 99;
+    padding: 1.5rem 6vw;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a {
+    text-decoration: none;
+    color: var(--gris);
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--borde);
+    font-weight: 400;
+  }
+  .nav-mobile a:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GERIATRIACTIVA <span>ECANO</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#cuando">¿Cuándo consultar?</a></li>
+    <li><a href="#sobre">Sobre ECANO</a></li>
+    <li><a href="#faq">Preguntas frecuentes</a></li>
+    <li><a href="https://wa.me/5491133009556?text=Hola,%20quisiera%20información%20sobre%20el%20programa%20ECANO" target="_blank" class="nav-cta">Consultar ahora</a></li>
+  </ul>
+  <div class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#servicios" onclick="closeMenu()">Servicios</a>
+  <a href="#cuando" onclick="closeMenu()">¿Cuándo consultar?</a>
+  <a href="#sobre" onclick="closeMenu()">Sobre ECANO</a>
+  <a href="#faq" onclick="closeMenu()">Preguntas frecuentes</a>
+  <a href="https://wa.me/5491133009556" target="_blank" style="color:var(--verde);font-weight:500;">Consultar por WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left fade-in">
+    <p class="hero-eyebrow">Programa Gerontológico y Paliativo Familiar</p>
+    <h1>Ordenar el cuidado.<br>Anticipar las crisis.<br><em>Acompañar a la familia.</em></h1>
+    <p class="hero-sub">
+      GERIATRIACTIVA ECANO es un programa especializado de dirección gerontológica, orientación clínica y acompañamiento paliativo para personas mayores con fragilidad, demencia o enfermedades crónicas avanzadas —y para las familias que las cuidan.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5491133009556?text=Hola,%20quisiera%20información%20sobre%20el%20programa%20ECANO" target="_blank" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M5.077 19.002A9.94 9.94 0 0 1 2 12.001C2 6.478 6.477 2 12 2s10 4.478 10 10a9.94 9.94 0 0 1-3.077 7.001l.009.003-1.302 3.828-3.973-1.27-.003.009A9.95 9.95 0 0 1 12 22c-5.523 0-10-4.477-10-10z" fill-rule="evenodd" clip-rule="evenodd" opacity=".3"/></svg>
+        Consultar por WhatsApp
+      </a>
+      <a href="#servicios" class="btn-secondary">Ver programa completo →</a>
+    </div>
+  </div>
+
+  <div class="hero-right fade-in" style="transition-delay:0.15s">
+    <div class="hero-card">
+      <p class="hero-card-title">¿En qué situaciones acompañamos?</p>
+      <div class="hero-card-item">
+        <div class="hero-card-icon"></div>
+        <p class="hero-card-text">Demencia leve, moderada o avanzada con aumento progresivo de la dependencia</p>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon"></div>
+        <p class="hero-card-text">Enfermedades crónicas avanzadas con internaciones repetidas o mala evolución</p>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon"></div>
+        <p class="hero-card-text">Familias desorientadas frente a decisiones de cuidado, tratamientos o institucionalización</p>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon"></div>
+        <p class="hero-card-text">Polifarmacia o riesgo de efectos adversos graves por medicación</p>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon"></div>
+        <p class="hero-card-text">Necesidad de planificar cuidados en etapas finales o de alta complejidad</p>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <span class="hero-stat-n">6</span>
+          <span class="hero-stat-l">Líneas de servicio</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-n">360°</span>
+          <span class="hero-stat-l">Valoración integral</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PROBLEMA -->
+<section class="problema fade-in">
+  <p class="section-eyebrow">El contexto que conocemos</p>
+  <h2 class="section-title">Cuando el sistema no alcanza<br>y la familia no sabe por dónde empezar</h2>
+  <p class="section-sub" style="margin-bottom:2.5rem;">Estas situaciones son frecuentes, evitables en muchos casos, y tienen respuesta con una dirección gerontológica adecuada.</p>
+  <div class="problema-grid">
+    <div class="problema-item">
+      <div class="problema-num">01</div>
+      <p>Familias desorientadas ante el avance de una enfermedad crónica o degenerativa, sin saber qué esperar ni cómo prepararse.</p>
+    </div>
+    <div class="problema-item">
+      <div class="problema-num">02</div>
+      <p>Internaciones hospitalarias repetidas, muchas veces evitables con anticipación, coordinación y un plan de crisis definido.</p>
+    </div>
+    <div class="problema-item">
+      <div class="problema-num">03</div>
+      <p>Incertidumbre sobre cuándo priorizar el confort frente a seguir escalando tratamientos curativos poco proporcionados.</p>
+    </div>
+    <div class="problema-item">
+      <div class="problema-num">04</div>
+      <p>Polifarmacia no revisada con riesgo de caídas, delirium, sedación excesiva, hipotensión y deterioro funcional iatrogénico.</p>
+    </div>
+    <div class="problema-item">
+      <div class="problema-num">05</div>
+      <p>Cuidadores exhaustos, sin orientación profesional, que asumen decisiones clínicas sin el apoyo y la información necesarios.</p>
+    </div>
+    <div class="problema-item">
+      <div class="problema-num">06</div>
+      <p>Descoordinación entre médicos, instituciones, cuidadores y familia que genera duplicidades, omisiones y conflictos evitables.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- SERVICIOS -->
+<section class="servicios fade-in" id="servicios">
+  <p class="section-eyebrow">Programa ECANO</p>
+  <h2 class="section-title">Un programa integrado,<br><em>no una visita aislada</em></h2>
+  <p class="section-sub">Cada línea de servicio puede combinarse o activarse según el momento clínico, la necesidad familiar y los objetivos de cuidado definidos.</p>
+
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <div class="servicio-letra">A</div>
+      <h3 class="servicio-titulo">Evaluación Gerontológica Integral</h3>
+      <p class="servicio-desc">Punto de partida para conocer en profundidad la situación de la persona mayor y su entorno de cuidado.</p>
+      <ul class="servicio-items">
+        <li>Valoración clínica, funcional, cognitiva, emocional, social y farmacológica</li>
+        <li>Revisión de riesgos: caídas, delirium, desnutrición, úlceras por presión</li>
+        <li>Evaluación de sobrecarga del cuidador</li>
+        <li>Informe orientador con plan de cuidados documentado</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-letra">B</div>
+      <h3 class="servicio-titulo">Dirección Gerontológica Familiar</h3>
+      <p class="servicio-desc">Acompañamiento longitudinal que ordena las decisiones clínicas y orienta a la familia a lo largo del proceso.</p>
+      <ul class="servicio-items">
+        <li>Coordinación de decisiones clínicas en el tiempo</li>
+        <li>Orientación permanente para cuidadores y familia</li>
+        <li>Priorización de objetivos realistas y proporcionales</li>
+        <li>Comunicación con otros profesionales e instituciones involucradas</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-letra">C</div>
+      <h3 class="servicio-titulo">Acompañamiento Paliativo en Enfermedades Avanzadas</h3>
+      <p class="servicio-desc">Enfoque centrado en la persona y en la calidad de vida cuando ya no es posible ni deseable escalar tratamientos.</p>
+      <ul class="servicio-items">
+        <li>Identificación precoz de necesidades paliativas</li>
+        <li>Planificación anticipada de cuidados y voluntades</li>
+        <li>Manejo de síntomas desde una mirada prudente y no invasiva</li>
+        <li>Apoyo a la familia en etapas de alta complejidad y final de vida</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-letra">D</div>
+      <h3 class="servicio-titulo">Optimización Farmacológica</h3>
+      <p class="servicio-desc">Revisión sistemática de la medicación para reducir riesgos y mejorar la seguridad clínica del paciente mayor.</p>
+      <ul class="servicio-items">
+        <li>Detección de medicación potencialmente inapropiada (criterios Beers/STOPP)</li>
+        <li>Prevención de caídas, sedación, hipotensión y delirium farmacológico</li>
+        <li>Propuesta de adecuación terapéutica a la etapa vital</li>
+        <li>Coordinación con médico tratante cuando corresponda</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-letra">E</div>
+      <h3 class="servicio-titulo">Plan de Crisis Familiar</h3>
+      <p class="servicio-desc">Documento operativo que define qué hacer ante cada situación de alarma, evitando consultas innecesarias y decisiones impulsivas.</p>
+      <ul class="servicio-items">
+        <li>Protocolo ante fiebre, caída, agitación, deterioro del sensorio o disnea</li>
+        <li>Criterios de alarma y circuitos de consulta definidos</li>
+        <li>Decisiones anticipadas sobre traslados, reanimación y hospitalización</li>
+        <li>Orientación para cuidadores ante situaciones concretas</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-letra">F</div>
+      <h3 class="servicio-titulo">Orientación para Continuidad de Cuidados</h3>
+      <p class="servicio-desc">Asesoramiento ético y clínico para tomar decisiones sobre el modelo de cuidado más adecuado, sin culpa y con información suficiente.</p>
+      <ul class="servicio-items">
+        <li>Evaluación de necesidad de residencia de larga estadía o centro de día</li>
+        <li>Análisis de opciones: cuidador domiciliario, cuidados intermedios, apoyo familiar</li>
+        <li>Acompañamiento en procesos de institucionalización</li>
+        <li>Orientación para familias en conflicto sobre decisiones de cuidado</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- COMO FUNCIONA -->
+<section class="como-funciona fade-in">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start">
+    <div>
+      <p class="section-eyebrow">Proceso de trabajo</p>
+      <h2 class="section-title">Cómo se inicia<br><em>el acompañamiento</em></h2>
+      <p class="section-sub">Un proceso claro, sin burocracia y orientado a generar valor desde el primer contacto.</p>
+
+      <div class="pasos">
+        <div class="paso">
+          <div class="paso-num">1</div>
+          <div class="paso-content">
+            <p class="paso-titulo">Primer contacto</p>
+            <p class="paso-desc">La familia se comunica por WhatsApp o formulario. Se realiza una breve orientación inicial sin costo para evaluar si el programa es adecuado para la situación.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div class="paso-num">2</div>
+          <div class="paso-content">
+            <p class="paso-titulo">Relevamiento del caso</p>
+            <p class="paso-desc">Se recaba información sobre la persona mayor: diagnósticos, medicación, funcionamiento actual, situación familiar y demandas prioritarias.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div class="paso-num">3</div>
+          <div class="paso-content">
+            <p class="paso-titulo">Evaluación gerontológica inicial</p>
+            <p class="paso-desc">Se realiza la valoración integral clínica, funcional, cognitiva y familiar. Se genera un informe orientador con hallazgos y recomendaciones.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div class="paso-num">4</div>
+          <div class="paso-content">
+            <p class="paso-titulo">Elaboración del plan de cuidado</p>
+            <p class="paso-desc">Se define un plan personalizado con objetivos, prioridades, líneas de servicio activadas y criterios de revisión.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div class="paso-num">5</div>
+          <div class="paso-content">
+            <p class="paso-titulo">Acompañamiento y seguimiento</p>
+            <p class="paso-desc">La familia cuenta con orientación continua según la modalidad acordada. Se responde ante dudas, cambios o crisis en el menor tiempo posible.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div class="paso-num">6</div>
+          <div class="paso-content">
+            <p class="paso-titulo">Revisión del plan ante cambios</p>
+            <p class="paso-desc">Ante una internación, deterioro, nuevo diagnóstico o cambio en el entorno de cuidado, el plan se actualiza y se reorientan las prioridades.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding-top:5rem">
+      <div style="background:var(--beige);border-radius:4px;padding:2.5rem;border:1px solid var(--borde)">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;line-height:1.5;color:var(--petroleo);margin-bottom:1.5rem;font-style:italic;">"El valor no está en la visita puntual. Está en conocer la historia, anticipar lo que viene y ayudar a la familia a tomar decisiones informadas."</p>
+        <p style="font-size:0.78rem;color:var(--gris-claro);letter-spacing:0.08em;text-transform:uppercase;">GERIATRIACTIVA ECANO</p>
+      </div>
+
+      <div style="margin-top:1.5rem;background:var(--verde);border-radius:4px;padding:2rem">
+        <p style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.8rem;font-weight:500;">¿Dudás si es el momento?</p>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.85);font-weight:300;line-height:1.7;margin-bottom:1.2rem;">No hace falta estar en crisis para iniciar. El acompañamiento gerontológico es más efectivo cuando se empieza antes de que la situación se complique.</p>
+        <a href="https://wa.me/5491133009556?text=Quiero%20saber%20si%20el%20programa%20ECANO%20es%20para%20mi%20familiar" target="_blank" class="btn-primary" style="background:white;color:var(--verde);font-size:0.82rem;padding:0.75rem 1.4rem;">Consultar sin compromiso</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CUANDO CONSULTAR -->
+<section class="cuando fade-in" id="cuando">
+  <p class="section-eyebrow">Señales de alerta</p>
+  <h2 class="section-title">¿Cuándo conviene<br><em>buscar orientación?</em></h2>
+  <p class="section-sub">Algunas situaciones indican que es momento de contar con dirección gerontológica especializada.</p>
+
+  <div class="cuando-grid">
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Diagnóstico de demencia con pérdida progresiva de autonomía y mayor necesidad de cuidado</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Caídas frecuentes o con consecuencias graves que afectan la movilidad y la seguridad</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Pérdida de peso, rechazo alimentario o dificultades progresivas para comer</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Internaciones hospitalarias repetidas en los últimos 6 a 12 meses</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Episodios de somnolencia excesiva, agitación, confusión aguda o delirium</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Dudas sobre si la medicación actual es la correcta, necesaria o segura para la etapa vital</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Dificultad para decidir si continuar tratamientos, hospitalizaciones o procedimientos</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Sobrecarga emocional, física o económica del cuidador principal</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Conflictos familiares sobre decisiones de cuidado, internación o final de vida</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Necesidad de definir objetivos de cuidado claros y proporcionales a la situación actual</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Planificación de una posible institucionalización o cambio en el modelo de cuidado domiciliario</p>
+    </div>
+    <div class="cuando-item">
+      <div class="cuando-dot"></div>
+      <p>Situación de enfermedad avanzada con necesidades paliativas no identificadas ni atendidas</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- DIFERENCIALES -->
+<section class="diferenciales fade-in">
+  <div class="dif-split">
+    <div>
+      <p class="section-eyebrow">¿Por qué ECANO?</p>
+      <h2 class="section-title">Lo que nos<br><em>diferencia</em></h2>
+      <p class="section-sub">Un modelo de atención que no es frecuente pero que hace una diferencia concreta en cómo se vive y se atraviesa esta etapa.</p>
+
+      <div class="dif-list">
+        <div class="dif-item">
+          <div class="dif-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <div class="dif-text">
+            <strong>Dirección gerontológica especializada</strong>
+            <span>No una consulta aislada, sino una mirada continua y coordinada sobre la situación global de la persona mayor.</span>
+          </div>
+        </div>
+        <div class="dif-item">
+          <div class="dif-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="dif-text">
+            <strong>Mirada centrada en la persona y su familia</strong>
+            <span>Las decisiones clínicas se toman considerando los valores, la historia, los deseos y la realidad concreta de cada persona.</span>
+          </div>
+        </div>
+        <div class="dif-item">
+          <div class="dif-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="dif-text">
+            <strong>Prevención de crisis evitables</strong>
+            <span>El acompañamiento longitudinal permite identificar señales de alarma antes de que se conviertan en emergencias.</span>
+          </div>
+        </div>
+        <div class="dif-item">
+          <div class="dif-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <div class="dif-text">
+            <strong>Enfoque clínico y paliativo integrado</strong>
+            <span>Geriatría y medicina paliativa como dos dimensiones del mismo cuidado, sin contraponerlas ni fragmentarlas.</span>
+          </div>
+        </div>
+        <div class="dif-item">
+          <div class="dif-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="dif-text">
+            <strong>Modelo ético, proporcionado y no invasivo</strong>
+            <span>Uso racional de los recursos médicos. Adecuación terapéutica a cada etapa vital. Prevención cuaternaria activa.</span>
+          </div>
+        </div>
+        <div class="dif-item">
+          <div class="dif-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="dif-text">
+            <strong>Informes clínicos auditables y comunicación clara</strong>
+            <span>Cada evaluación genera documentación estructurada. La familia cuenta con información escrita, comprensible y útil.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dif-quote">
+      <blockquote>
+        "La familia necesita orden, no más información contradictoria. ECANO existe para dar ese orden."
+      </blockquote>
+      <cite>GERIATRIACTIVA ECANO — Programa de Acompañamiento Gerontológico y Paliativo Familiar</cite>
+
+      <div style="margin-top:2rem;border-top:1px solid rgba(255,255,255,0.1);padding-top:2rem">
+        <p style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1rem;font-weight:500;">Experiencia en</p>
+        <div style="display:flex;flex-direction:column;gap:0.5rem">
+          <span style="font-size:0.83rem;color:rgba(255,255,255,0.65);font-weight:300;">· Residencias de larga estadía</span>
+          <span style="font-size:0.83rem;color:rgba(255,255,255,0.65);font-weight:300;">· Cuidados domiciliarios complejos</span>
+          <span style="font-size:0.83rem;color:rgba(255,255,255,0.65);font-weight:300;">· Fragilidad y síndromes geriátricos</span>
+          <span style="font-size:0.83rem;color:rgba(255,255,255,0.65);font-weight:300;">· Demencias en todas las etapas</span>
+          <span style="font-size:0.83rem;color:rgba(255,255,255,0.65);font-weight:300;">· Cuidados paliativos no oncológicos</span>
+          <span style="font-size:0.83rem;color:rgba(255,255,255,0.65);font-weight:300;">· Toma de decisiones en etapas finales</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BENEFICIOS -->
+<section class="beneficios fade-in">
+  <p class="section-eyebrow">Resultados concretos</p>
+  <h2 class="section-title" style="color:white;margin-bottom:2.5rem;">Lo que cambia con<br>un acompañamiento bien dirigido</h2>
+  <div class="ben-grid">
+    <div class="ben-item">
+      <div class="ben-icon">🧭</div>
+      <h4>Menos desorientación familiar</h4>
+      <p>La familia sabe qué está pasando, qué puede esperar y qué decisiones tiene que tomar.</p>
+    </div>
+    <div class="ben-item">
+      <div class="ben-icon">⚡</div>
+      <h4>Mayor anticipación de crisis</h4>
+      <p>Se identifican señales de alarma antes de que escalen a urgencias o internaciones innecesarias.</p>
+    </div>
+    <div class="ben-item">
+      <div class="ben-icon">🎯</div>
+      <h4>Mejor adecuación de tratamientos</h4>
+      <p>Medicación revisada, objetivos terapéuticos proporcionados y menor riesgo de efectos adversos.</p>
+    </div>
+    <div class="ben-item">
+      <div class="ben-icon">🛡️</div>
+      <h4>Decisiones más seguras</h4>
+      <p>La familia cuenta con información fundada para decidir sobre tratamientos, cuidados e institucionalización.</p>
+    </div>
+    <div class="ben-item">
+      <div class="ben-icon">🔗</div>
+      <h4>Mejor coordinación del cuidado</h4>
+      <p>Un referente clínico que articula con médicos, cuidadores, instituciones y familia en un solo eje.</p>
+    </div>
+    <div class="ben-item">
+      <div class="ben-icon">💚</div>
+      <h4>Más tranquilidad para la familia</h4>
+      <p>Saber que hay un profesional especializado orientando el proceso reduce la carga emocional de manera real.</p>
+    </div>
+    <div class="ben-item">
+      <div class="ben-icon">📋</div>
+      <h4>Plan de cuidados documentado</h4>
+      <p>Información escrita, clara y auditable sobre la situación y los pasos a seguir en cada escenario.</p>
+    </div>
+    <div class="ben-item">
+      <div class="ben-icon">🤝</div>
+      <h4>Acompañamiento en lo difícil</h4>
+      <p>Presencia profesional en los momentos más complejos: etapas avanzadas, final de vida, duelo anticipatorio.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- SOBRE ECANO -->
+<section class="sobre fade-in" id="sobre">
+  <div class="sobre-inner">
+    <div>
+      <p class="section-eyebrow">Quiénes somos</p>
+      <h2 class="section-title">Sobre GERIATRIACTIVA<br><em>ECANO</em></h2>
+
+      <div class="sobre-texto" style="margin-top:1.5rem">
+        <p>
+          GERIATRIACTIVA ECANO nace de la convicción de que el cuidado de las personas mayores con enfermedades avanzadas requiere algo más que atención médica reactiva: requiere dirección clínica continua, anticipación, coordinación y acompañamiento a las familias que sostienen ese cuidado.
+        </p>
+        <p>
+          El programa integra geriatría clínica, medicina paliativa y gerontología en un modelo de intervención centrado en la persona mayor y en su entorno familiar. Desde la valoración inicial hasta la orientación en etapas finales, ECANO acompaña cada tramo del proceso con criterio médico especializado, mirada ética y comunicación clara.
+        </p>
+        <p>
+          La experiencia acumulada en residencias de larga estadía, unidades de cuidados intermedios, hospitales de agudos y domicilios complejos permite reconocer tempranamente las situaciones de riesgo, anticipar complicaciones y ayudar a las familias a tomar decisiones sin culpa, sin improvisación y con la información adecuada.
+        </p>
+        <p>
+          ECANO no reemplaza al médico de cabecera ni a otros especialistas. Se posiciona como un puente clínico entre la persona mayor, su entorno de cuidado y el sistema de salud, con el objetivo de que los cuidados sean más coherentes, más seguros y más humanos.
+        </p>
+      </div>
+
+      <div class="sobre-valores">
+        <div class="sobre-valor"><strong>Ética del cuidado.</strong> Las decisiones se toman siempre en función del mejor interés de la persona mayor, con proporcionalidad terapéutica y respeto por su voluntad y dignidad.</div>
+        <div class="sobre-valor"><strong>Enfoque paliativo integrado.</strong> Los cuidados paliativos no son el último recurso. Son parte del cuidado desde el momento en que la cura ya no es el objetivo principal.</div>
+        <div class="sobre-valor"><strong>Mirada geriátrica real.</strong> La valoración geriátrica integral no es un trámite administrativo. Es la base clínica para entender a cada persona en su contexto y tomar decisiones fundamentadas.</div>
+      </div>
+    </div>
+
+    <div class="sobre-sidebar">
+      <div class="sobre-badge">
+        <strong>Programa estructurado, no atención improvisada</strong>
+        <p>Cada acompañamiento tiene un plan documentado, objetivos definidos y una lógica clínica que lo sostiene.</p>
+      </div>
+      <div style="background:white;border:1px solid var(--borde);border-radius:4px;padding:2rem">
+        <p style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gris-claro);margin-bottom:1rem;font-weight:500;">Modalidades de trabajo</p>
+        <div style="display:flex;flex-direction:column;gap:0.6rem">
+          <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:6px;height:6px;border-radius:50%;background:var(--verde);flex-shrink:0"></div><span style="font-size:0.83rem;color:var(--gris);font-weight:300;">Consultas presenciales o de forma remota</span></div>
+          <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:6px;height:6px;border-radius:50%;background:var(--verde);flex-shrink:0"></div><span style="font-size:0.83rem;color:var(--gris);font-weight:300;">Acompañamiento por WhatsApp</span></div>
+          <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:6px;height:6px;border-radius:50%;background:var(--verde);flex-shrink:0"></div><span style="font-size:0.83rem;color:var(--gris);font-weight:300;">Informes clínicos documentados</span></div>
+          <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:6px;height:6px;border-radius:50%;background:var(--verde);flex-shrink:0"></div><span style="font-size:0.83rem;color:var(--gris);font-weight:300;">Coordinación con otros profesionales</span></div>
+          <div style="display:flex;align-items:center;gap:0.6rem"><div style="width:6px;height:6px;border-radius:50%;background:var(--verde);flex-shrink:0"></div><span style="font-size:0.83rem;color:var(--gris);font-weight:300;">Planes de crisis para cuidadores</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="faq fade-in" id="faq">
+  <p class="section-eyebrow">Preguntas frecuentes</p>
+  <h2 class="section-title" style="margin-bottom:2.5rem">Lo que las familias<br><em>suelen preguntar</em></h2>
+
+  <div class="faq-grid">
+    <div>
+      <div class="faq-item">
+        <div class="faq-q">¿Es lo mismo que médico a domicilio?</div>
+        <div class="faq-a">No. El médico a domicilio resuelve consultas puntuales y urgentes. ECANO es un programa de acompañamiento longitudinal: conoce la historia de la persona, elabora un plan de cuidados, anticipa complicaciones y orienta a la familia en el tiempo. El valor está en la continuidad y la dirección clínica, no en la visita aislada.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Reemplaza al médico de cabecera?</div>
+        <div class="faq-a">No lo reemplaza. ECANO funciona como un nivel especializado de acompañamiento gerontológico que se articula con el médico de cabecera y otros profesionales. En muchos casos, mejora la coordinación del equipo asistencial y facilita la comunicación entre todos los actores.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Está indicado solo para el final de vida?</div>
+        <div class="faq-a">No. Aunque el acompañamiento paliativo es una parte central del programa, ECANO interviene desde etapas tempranas de fragilidad o enfermedad crónica avanzada. De hecho, es más efectivo cuando se inicia antes de que la situación sea crítica, porque permite anticipar, planificar y evitar crisis.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Sirve para personas con demencia?</div>
+        <div class="faq-a">Sí, especialmente. La demencia es una de las principales indicaciones del programa. ECANO acompaña el proceso desde el diagnóstico hasta las etapas avanzadas, ajustando los objetivos de cuidado a cada etapa, orientando sobre seguridad, funcionalidad, medicación y soporte familiar.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="faq-item">
+        <div class="faq-q">¿Se trabaja también con la familia?</div>
+        <div class="faq-a">La familia es parte central del programa. El acompañamiento incluye orientación a cuidadores, ayuda para tomar decisiones difíciles, comunicación clara sobre el pronóstico y apoyo en momentos de alta complejidad emocional y clínica.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Puede orientar sobre institucionalización?</div>
+        <div class="faq-a">Sí. ECANO evalúa si la institucionalización es necesaria, cuándo y qué tipo de institución es la más adecuada. Acompaña a la familia en ese proceso con información clínica, criterios éticos y apoyo emocional, para que la decisión sea informada y sin culpa.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Se producen informes y documentación?</div>
+        <div class="faq-a">Sí. Cada evaluación genera un informe orientador con hallazgos, riesgos identificados y recomendaciones. Los planes de cuidado y los planes de crisis se documentan por escrito para que los cuidadores, la familia y otros profesionales puedan utilizarlos.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Cómo se inicia el acompañamiento?</div>
+        <div class="faq-a">El proceso comienza con un primer contacto por WhatsApp o formulario. Se realiza una orientación inicial para evaluar la situación y definir si el programa es adecuado. Si lo es, se acuerda la evaluación gerontológica integral y se elabora el plan de cuidado personalizado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA SECTION -->
+<section class="cta-section fade-in">
+  <p class="section-eyebrow">Comenzar</p>
+  <h2 class="section-title">Su familiar merece<br><em>un cuidado ordenado</em></h2>
+  <p class="section-sub">El primer paso es una orientación inicial sin compromiso. Cuéntenos la situación y evaluamos juntos si ECANO puede ayudar.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/5491133009556?text=Hola,%20quisiera%20iniciar%20una%20orientaci%C3%B3n%20inicial%20con%20ECANO" target="_blank" class="btn-primary">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M5.077 19.002A9.94 9.94 0 0 1 2 12.001C2 6.478 6.477 2 12 2s10 4.478 10 10a9.94 9.94 0 0 1-3.077 7.001l.009.003-1.302 3.828-3.973-1.27-.003.009A9.95 9.95 0 0 1 12 22c-5.523 0-10-4.477-10-10z" opacity=".3"/></svg>
+      Solicitar orientación inicial
+    </a>
+    <a href="https://wa.me/5491133009556?text=Quiero%20ordenar%20el%20cuidado%20de%20mi%20familiar" target="_blank" class="btn-outline">Quiero ordenar el cuidado de mi familiar</a>
+    <a href="https://wa.me/5491133009556?text=Consulta%20sobre%20acompañamiento%20familiar%20ECANO" target="_blank" class="btn-outline">Consultar por acompañamiento familiar</a>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">GERIATRIACTIVA <span>ECANO</span></div>
+      <p>Programa integral de acompañamiento clínico, gerontológico y paliativo familiar para personas mayores con fragilidad, demencia o enfermedades crónicas avanzadas.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-link" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-link" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#servicios">Evaluación gerontológica integral</a></li>
+        <li><a href="#servicios">Dirección gerontológica familiar</a></li>
+        <li><a href="#servicios">Acompañamiento paliativo</a></li>
+        <li><a href="#servicios">Optimización farmacológica</a></li>
+        <li><a href="#servicios">Plan de crisis familiar</a></li>
+        <li><a href="#servicios">Orientación para institucionalización</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Información</h5>
+      <ul>
+        <li><a href="#cuando">¿Cuándo consultar?</a></li>
+        <li><a href="#sobre">Sobre ECANO</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="#">Cómo funciona</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="https://wa.me/5491133009556" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:contacto@geriatriactivaecano.com">contacto@geriatriactivaecano.com</a></li>
+        <li><a href="#">Buenos Aires, Argentina</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-aviso">
+      ⚕ La información contenida en este sitio es de carácter orientativo y no reemplaza la consulta médica individual. Ante cualquier situación de urgencia o emergencia, comuníquese con su médico o dirija a la persona mayor al servicio de guardia más cercano.
+    </p>
+    <p class="footer-copy">© 2025 GERIATRIACTIVA ECANO. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/5491133009556?text=Hola,%20quisiera%20información%20sobre%20el%20programa%20ECANO" target="_blank" class="wa-float" aria-label="Hablar por WhatsApp">
+  <span class="wa-tooltip">Hablar por WhatsApp</span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.306A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+</a>
+
+<script>
+  // Fade in on scroll
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navMobile').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('navMobile').classList.remove('open');
+  }
+
+  // Staggered animations for children
+  document.querySelectorAll('.problema-grid .problema-item, .servicios-grid .servicio-card, .cuando-grid .cuando-item, .ben-grid .ben-item').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = `opacity 0.5s ease ${i * 0.07}s, transform 0.5s ease ${i * 0.07}s`;
+    const parentObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    parentObs.observe(el);
+  });
+</script>
+</body>
+</html>
