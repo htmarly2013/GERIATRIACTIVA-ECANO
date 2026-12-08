@@ -42,7 +42,7 @@ Integra los hallazgos registrados en cualquiera de las tres modalidades y facili
 
 Después de iniciar sesión, elegí una de las tres opciones del inicio. En **Calculadoras y escalas → Elegir área clínica** encontrarás los instrumentos habilitados. No todos los instrumentos mencionados en esta guía están disponibles en la plataforma.
 
-Registro y acceso gratuito. Herramientas de apoyo formativo y orientación profesional. No utilizar información real de pacientes ni aplicar los resultados de la plataforma a decisiones asistenciales reales.
+Registro y acceso gratuito. Herramientas de apoyo formativo y orientación profesional.
 
 ## 2. ¿Cuándo priorizarla?
 
