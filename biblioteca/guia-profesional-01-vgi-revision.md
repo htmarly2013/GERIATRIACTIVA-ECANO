@@ -4,7 +4,7 @@
 
 **GeriatriActiva ECANO · Biblioteca profesional · Guía 01**
 
-> Guía de formación profesional. No constituye un protocolo institucional aprobado.
+> Guía de formación profesional.
 
 ## 1. De la evaluación a la intervención
 
