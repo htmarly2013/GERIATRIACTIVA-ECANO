@@ -4,7 +4,7 @@
 
 **GeriatriActiva ECANO · Biblioteca profesional · Guía 01**
 
-> Guía de formación profesional.
+> Guía de formación profesional · diciembre 2026.
 
 ## 1. De la evaluación a la intervención
 
